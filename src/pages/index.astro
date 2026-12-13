@@ -8,20 +8,17 @@ import Base from '../layouts/Base.astro';
 import PosterGrid from '../components/PosterGrid.astro';
 import { getReleases, LANES, PLATFORMS, dateShort, fmtDuration } from '../lib/releases';
 import { coverLarge } from '../lib/cover-large';
-import { LUNTHRA_URL, REFERRAL_URL, YOUTUBE_CHANNEL_URL } from '../lib/site';
+import { LUNTHRA_URL, REFERRAL_URL, YOUTUBE_CHANNEL_URL, SHEET_MUSIC_URL } from '../lib/site';
 
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : import.meta.env.BASE_URL + '/';
 const releases = await getReleases();
 const [newest, ...earlier] = releases;
-const first = releases[releases.length - 1];
 const lane = LANES.find((l) => l.name === newest.data.lane);
 const lanesInUse = LANES.filter((l) => releases.some((r) => r.data.lane === l.name)).length;
 const heroArt = await coverLarge(newest.data.cover, base);
 const year = (iso: string) => iso.slice(0, 4);
-const monthYear = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 // The title is set as large as its length allows: "Nebula 2.0" fills the
 // screen, "Tchaikovsky Swan Lake Enchanted" must not.
 const titleLength = newest.data.title.length;
@@ -31,15 +28,16 @@ const follow = [
   { name: 'Spotify', note: 'Artist page', url: profile('Spotify') },
   { name: 'SoundCloud', note: 'soundcloud.com/chrisgwim', url: profile('SoundCloud') },
   { name: 'YouTube', note: '@chrisgwim', url: YOUTUBE_CHANNEL_URL },
+  { name: 'Sheet music', note: 'MuseScore', url: SHEET_MUSIC_URL },
 ];
 ---
 <Base
-  title="Chris Gwim — Producer"
-  description={`Chris Gwim, producer: ${releases.length} releases across ${lanesInUse} lanes, from classical fusion and melodic techno to piano and synth punk. New release: ${newest.data.title}. Listen on Spotify, Apple Music, SoundCloud and YouTube.`}
+  title="Chris Gwim — Producer and composer"
+  description={`Chris Gwim, composer and producer from Houston: cinematic orchestral music for film, video and the Lunthra brand, plus classical masterworks rebuilt for the club and solo piano. ${releases.length} releases across ${lanesInUse} lanes. New release: ${newest.data.title}. Listen on Spotify, Apple Music, SoundCloud and YouTube.`}
   current="home"
   studio={false}
 >
-  <h1 class="visually-hidden">Chris Gwim, producer</h1>
+  <h1 class="visually-hidden">Chris Gwim, producer and composer</h1>
 
   <section class="hero" aria-labelledby="hero-h">
     <img class="hero-art" src={heroArt} alt="" fetchpriority="high" />
@@ -110,8 +108,10 @@ const follow = [
       <p class="eyebrow">Written and produced by</p>
       <h2 class="about-title" id="about-h">Chris<br />Gwim</h2>
       <p>
-        Chris Gwim is a producer. The instrument is Ableton Live; the output is whatever the
-        idea needs. {releases.length} releases since {monthYear(first.data.datePublished)}.
+        Chris Gwim is a composer and producer from Houston, writing cinematic orchestral
+        music for his films, his videos and the Lunthra brand. The catalog also holds
+        classical masterworks rebuilt for the club and solo piano: {releases.length} releases
+        from Gwim Entertainment.
       </p>
       <p>No live dates. The work is the catalog. Press play.</p>
       <a class="about-link" href={`${base}story/`}>Read the story</a>

@@ -28,6 +28,7 @@ const releases = defineCollection({
       'Piano',
       'Punk & Rock',
       'World & Pop',
+      'Orchestral',
     ]),
     durationMs: z.number().int().positive(),
     description: z.string().optional(),

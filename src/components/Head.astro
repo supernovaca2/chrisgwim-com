@@ -3,7 +3,7 @@
 // cards and structured data. Wave Invasion (/play/) is its own document and
 // does not use the Base layout, so this lives apart from it.
 import { PLATFORMS } from '../lib/releases';
-import { CONTACT_EMAIL, safeJson } from '../lib/site';
+import { CONTACT_EMAIL, YOUTUBE_CHANNEL_URL, SHEET_MUSIC_URL, safeJson } from '../lib/site';
 
 interface Props {
   title: string;
@@ -38,8 +38,8 @@ const musicGroup = {
   url: site.toString(),
   email: CONTACT_EMAIL,
   image: ogImageAbs,
-  genre: ['Electronic', 'Techno', 'Classical Fusion', 'House', 'Piano'],
-  sameAs: PLATFORMS.map((p) => p.url),
+  genre: ['Orchestral', 'Soundtrack', 'Classical Crossover', 'Electronic', 'Piano'],
+  sameAs: [...PLATFORMS.map((p) => p.url), YOUTUBE_CHANNEL_URL, SHEET_MUSIC_URL],
 };
 ---
 <meta charset="utf-8" />

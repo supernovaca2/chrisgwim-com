@@ -35,9 +35,10 @@ const WAVES = [
   { lane: 4, layout: keyboard, z0: -29, stepX: 1.15, stepZ: 2.1, fire: 1.2, bomb: 'zig', bombSpeed: 18, twist: 'keys', tip: 'The formation is a keyboard. Every hit plays its note.' },
   { lane: 5, layout: () => grid(8, ['woofer', 'tuner', 'diver', 'diver'], 5.0, 4.6), z0: -32, stepX: 1.3, stepZ: 2.3, fire: 1.05, bomb: 'zig', bombSpeed: 22, twist: 'divers', tip: 'Divers break formation and come straight at you.' },
   { lane: 6, layout: spiral, z0: -33, stepX: 1.25, stepZ: 2.3, fire: 0.95, bomb: 'confetti', bombSpeed: 16, twist: 'spiral', tip: 'A carnival wheel that turns on the beat.' },
+  { lane: 7, layout: () => grid(9, ['woofer', 'woofer', 'brute', 'tuner', 'metronome'], 4.7, 4.4), z0: -31, stepX: 1.15, stepZ: 2.2, fire: 1.1, bomb: 'zig', bombSpeed: 18, twist: 'orchestra', tip: 'No drops here. They advance on the timpani, brutes in the ranks take three hits.' },
   { lane: -1, boss: true, tip: 'Break the cover-art panels to free the records, then hit the core.' },
 ];
-const FINALE = 7;
+const FINALE = 8;
 const CARNIVAL = LANES.map((l) => new THREE.Color(l.color));
 const waveColor = () => (G.wave >= FINALE ? CARNIVAL[Math.floor(G.time * 0.5) % CARNIVAL.length] : LANE_COL[WAVES[G.wave].lane]);
 const waveName = (w) => (w >= FINALE ? 'THE MOTHERSHIP' : LANES[WAVES[w].lane].name.toUpperCase());

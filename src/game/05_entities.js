@@ -2,7 +2,7 @@
 const G = {
   mode: 'boot',           // boot | title | play | over | results
   overlay: null,          // null | 'pause' | 'records' | 'how'
-  wave: 0,                // 0..6 = lanes A..G, 7 = the Mothership
+  wave: 0,                // 0..7 = lanes A..H, 8 = the Mothership
   phase: 'intro',         // intro | fight | clear
   phaseT: 0,
   time: 0,

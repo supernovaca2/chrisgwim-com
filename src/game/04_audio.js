@@ -101,6 +101,17 @@ const STYLES = [
     bass: { inst: 'pluckbass', pat: 'x..x..x.x.......', from: 1, oct: -2 },
     arp: { inst: 'steel', pat: 'x..x..x.x..x..x.', seq: [0, 2, 1, 2, 0, 3, 2, 1], from: 2, oct: 1 },
   },
+  { // H · Orchestral (2026-12-13): scored straight, no club kit; timpani march, low strings, a violin line
+    key: 46, scale: MINOR, prog: [0, 5, 3, 6], bpm: [76, 150],
+    march: { inst: 'timp', oct: -1 },
+    pad: { inst: 'strings', from: 0 },
+    drums: [
+      { inst: 'kick', pat: 'x...............', from: 1, vel: 0.55 },
+    ],
+    bass: { inst: 'cello', pat: 'x.......x...x...', from: 1, oct: -2 },
+    arp: { inst: 'pizz', pat: 'x...x...x...x...', seq: [0, 2, 1, 2], from: 2, oct: 0 },
+    lead: { inst: 'violin', from: 2, notes: mel(`0 . . . . . 2 . 3 . . . 2 . 0 .  4 . . . . . 3 . 2 . . . . . . .  0 . . . . . 2 . 3 . . . 5 . 7 .  6 . . . 4 . . . 3 . . . . . . .`) },
+  },
   { // Finale · all lanes at once
     key: 50, scale: MINOR, prog: [0, 5, 2, 6], bpm: [112, 176], drops: true,
     march: { inst: 'timp', oct: -1, also: 'reese' },
@@ -127,7 +138,7 @@ const STYLES = [
     bass: { inst: 'reese', pat: '..x...x...x...x.', from: 0, oct: -2 },
   },
 ];
-const STYLE_FINALE = 7, STYLE_TITLE = 8;
+const STYLE_FINALE = 8, STYLE_TITLE = 9;
 
 const audio = (() => {
   let ctx = null, master, music, sfxBus, pump, revIn, dly, dlyIn, noiseBuf, distCurve, shipVoice = null, humVoice = null;

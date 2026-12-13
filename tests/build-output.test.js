@@ -133,7 +133,7 @@ test('the Lunthra cross-link is on every page and links out cleanly', () => {
 test('the home page premieres the newest release and links every place the music lives', () => {
   const html = home();
   const [newest, ...earlier] = newestFirst();
-  assert.match(html, /<h1[^>]*>Chris Gwim, producer<\/h1>/, 'the artist name is the page heading');
+  assert.match(html, /<h1[^>]*>Chris Gwim, producer and composer<\/h1>/, 'the artist name is the page heading');
   assert.match(html, /"@type":"MusicGroup"/, 'expected MusicGroup JSON-LD');
   assert.doesNotMatch(html, /<canvas/, 'the game is not on the home page');
   const hero = html.match(/<section class="hero[\s\S]*?<\/section>/);
@@ -203,7 +203,7 @@ test('the game is handed the same catalog the pages are built from', () => {
   }
   assert.deepEqual([...used].filter((name) => !data.lanes.some((l) => l.name === name)), [], 'a release sits in a lane the game does not know');
   // The waves are written per lane (WAVES in src/game/06_waves.js, bus A is wave 1).
-  assert.ok(data.lanes.length <= 7, 'a new lane needs a wave of its own in src/game/06_waves.js');
+  assert.ok(data.lanes.length <= 8, 'a new lane needs a wave of its own in src/game/06_waves.js');
 });
 
 // --- Catalog integrity (v2, 2026-09-13) -----------------------------------
@@ -215,7 +215,8 @@ test('every release in the collection builds a page with its own player', () => 
   const all = releases();
   // A floor, not the catalog size: tracks taken off SoundCloud on purpose drop the
   // count, but a near-empty catalog still means the sync went wrong.
-  assert.ok(all.length >= 20, `expected at least 20 releases, found ${all.length}`);
+  // Lowered from 20 to 15 on 2026-12-13, when seven electronic tracks went private on SoundCloud.
+  assert.ok(all.length >= 15, `expected at least 15 releases, found ${all.length}`);
   for (const r of all) {
     const page = dist(`music/${r.slug}/index.html`);
     assert.ok(existsSync(page), `missing page for ${r.slug}`);
