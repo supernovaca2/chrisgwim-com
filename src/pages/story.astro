@@ -9,7 +9,9 @@ const lanes = LANES.map((lane) => ({
   ...lane,
   slug: laneSlug(lane.name),
   tracks: releases.filter((r) => r.data.lane === lane.name),
-})).filter((lane) => lane.tracks.length > 0);
+})).filter((lane) => lane.tracks.length > 0)
+  // The orchestral work is the direction going forward (2026-12-13), so it leads the list.
+  .sort((a, b) => Number(b.name === 'Orchestral') - Number(a.name === 'Orchestral'));
 // Oldest first reads like a career, and keeps the copy true as the series grows.
 const seriesTitles = classicalSeries(releases).reverse().map((s) => s.release.data.title);
 const seriesList = seriesTitles.length > 1
