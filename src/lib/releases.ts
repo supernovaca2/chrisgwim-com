@@ -15,6 +15,10 @@ export const LANES = [
   { name: 'Piano', bus: 'E', blurb: 'Solo piano and baroque crossover', color: '#dfe6ff' },
   { name: 'Punk & Rock', bus: 'F', blurb: 'Synth punk, electro punk, grunge', color: '#ff4d5e' },
   { name: 'World & Pop', bus: 'G', blurb: 'Soca, afrobeats, pop', color: '#ff7ad9' },
+  // Added 2026-12-13: scored straight for orchestra, not rebuilt for the club. Last in
+  // the list because the game's waves index lanes by position (it has no Orchestral wave;
+  // these records fly in the Mothership finale).
+  { name: 'Orchestral', bus: 'H', blurb: 'Cinematic orchestral scores', color: '#e8c27a' },
 ] as const;
 
 export type LaneName = (typeof LANES)[number]['name'];

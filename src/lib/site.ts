@@ -12,6 +12,9 @@ export const LUNTHRA_URL = 'https://lunthra.com';
 // PLATFORMS is the auto-generated Topic channel, where the full tracks stream.
 export const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@chrisgwim';
 
+// Published scores, linked from the SoundCloud and YouTube profiles.
+export const SHEET_MUSIC_URL = 'https://musescore.com/user/127020035';
+
 // SoundCloud Artist Pro referral, offered on the home page and in the game.
 export const REFERRAL_URL = 'https://invite.soundcloud.com/magnusnova!8bf953f927!a';
 

@@ -18,12 +18,10 @@ const seriesList = seriesTitles.length > 1
 const base = import.meta.env.BASE_URL.endsWith('/')
   ? import.meta.env.BASE_URL
   : import.meta.env.BASE_URL + '/';
-const monthYear = (iso: string) =>
-  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Base
   title="Story — Chris Gwim"
-  description="Who Chris Gwim is: a producer working in Ableton Live across classical fusion, techno, house, piano, punk and world music."
+  description="Who Chris Gwim is: a producer and composer from Houston making cinematic orchestral scores, classical masterworks rebuilt for the club, and solo piano."
   current="story"
 >
   <section class="wrap story" aria-labelledby="story-h">
@@ -32,15 +30,19 @@ const monthYear = (iso: string) =>
       <p class="eyebrow">Written and produced by</p>
       <h1 class="story-title" id="story-h">Chris<br />Gwim</h1>
       <p>
-        Chris Gwim is a producer. The instrument is Ableton Live; the output is whatever
-        the idea needs. {pad2(releases.length)} releases since {monthYear(first.data.datePublished)}:
-        melodic techno and trance, progressive house, solo piano, synth punk, drum and bass,
-        soca, afrobeats.
+        Chris Gwim is a producer and composer from Houston: cinematic orchestral scores,
+        classical masterworks rebuilt for the club, and solo piano. The catalog here holds
+        {pad2(releases.length)} releases.
+      </p>
+      <p>
+        The orchestral work is the newest lane: full scores for sampled orchestra, from
+        Return of Titan and Crown of Ashes to Nebula 2.0, an orchestral re-imagining of the
+        piano piece Nebula. Scores are published on <a href="https://musescore.com/user/127020035" target="_blank" rel="noopener">MuseScore</a>.
       </p>
       {seriesList && (
         <p>
-          The current lane is classical fusion. {seriesList} take a symphonic motif, keep its
-          shape, and rebuild it at club tempo. More composers are in the queue.
+          The classical series takes a composer's motif, keeps its shape, and rebuilds it at
+          club tempo: {seriesList}.
         </p>
       )}
       <p>No live dates. The work is the catalog. Press play.</p>
@@ -53,10 +55,9 @@ const monthYear = (iso: string) =>
       <p class="section-aside">As of {dateLong(latest.data.datePublished)}</p>
     </div>
     <dl class="facts">
-      <div><dt>Instrument</dt><dd>Ableton Live</dd></div>
       <div><dt>Releases</dt><dd class="tabular">{pad2(releases.length)}</dd></div>
       <div><dt>Lanes</dt><dd class="tabular">{pad2(lanes.length)}</dd></div>
-      <div><dt>First release</dt><dd>{dateLong(first.data.datePublished)}</dd></div>
+      <div><dt>Catalog since</dt><dd>{dateLong(first.data.datePublished)}</dd></div>
       <div><dt>Latest</dt><dd>{dateLong(latest.data.datePublished)}</dd></div>
       <div><dt>Label</dt><dd><a href="https://gwimentertainment.com" target="_blank" rel="noopener">Gwim Entertainment</a></dd></div>
     </dl>

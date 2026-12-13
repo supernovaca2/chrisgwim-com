@@ -24,6 +24,7 @@ const UA = { 'user-agent': 'Mozilla/5.0 (chrisgwim.com catalog sync)' };
 // First match wins. Only used to pick a lane for a NEW release; existing
 // releases keep whatever lane was chosen by hand.
 const LANE_RULES = [
+  ['Orchestral', /soundtrack|film score|cinematic|orchestral|\bchoir\b/],
   ['Classical Fusion', /classical|orchestra|symphon|bach|mozart|beethoven|vivaldi|tchaikovsky|chopin/],
   ['Piano', /piano/],
   ['Punk & Rock', /punk|rock|metal|grunge/],
